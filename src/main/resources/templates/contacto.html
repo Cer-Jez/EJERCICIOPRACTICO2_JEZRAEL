@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Contacto')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+
+<main class="container my-4">
+    <h1 class="h2 mb-3"><i class="bi bi-envelope-paper text-warning me-2"></i>Contacto</h1>
+
+    <div class="panel-cine p-4 border border-success mb-4" th:if="${confirmacion != null}">
+        <h2 class="h4 text-success"><i class="bi bi-check-circle me-1"></i>Mensaje validado</h2>
+        <p>Gracias, <strong th:text="${confirmacion.nombre}">nombre</strong>. Estos son los datos que ingresó
+            (<span th:text="${confirmacion.email}">correo</span>). Este formulario no envía correos ni guarda el
+            mensaje; para comunicarse con el cine use los datos de contacto de esta página.</p>
+        <dl class="row mb-0">
+            <dt class="col-sm-2">Asunto</dt><dd class="col-sm-10" th:text="${confirmacion.asunto}">asunto</dd>
+            <dt class="col-sm-2">Mensaje</dt><dd class="col-sm-10" th:text="${confirmacion.mensaje}">mensaje</dd>
+        </dl>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form th:action="@{/contacto}" th:object="${contacto}" method="post" class="panel-cine p-4" novalidate>
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" id="nombre" class="form-control" th:field="*{nombre}" th:errorclass="is-invalid" maxlength="100">
+                    <div class="error-campo" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo</label>
+                    <input type="email" id="email" class="form-control" th:field="*{email}" th:errorclass="is-invalid" maxlength="200">
+                    <div class="error-campo" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="asunto" class="form-label">Asunto</label>
+                    <input type="text" id="asunto" class="form-control" th:field="*{asunto}" th:errorclass="is-invalid" maxlength="120">
+                    <div class="error-campo" th:if="${#fields.hasErrors('asunto')}" th:errors="*{asunto}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="mensaje" class="form-label">Mensaje</label>
+                    <textarea id="mensaje" rows="5" class="form-control" th:field="*{mensaje}" th:errorclass="is-invalid" maxlength="1000"></textarea>
+                    <div class="error-campo" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></div>
+                </div>
+                <button type="submit" class="btn btn-ambar"><i class="bi bi-send me-1"></i>Enviar mensaje</button>
+            </form>
+        </div>
+        <div class="col-lg-5">
+            <div class="card-cine p-4 h-100">
+                <h2 class="h5">Visítenos</h2>
+                <p class="mb-1"><i class="bi bi-geo-alt text-warning me-1"></i><span th:text="#{pie.direccion}">Dirección</span></p>
+                <p class="mb-1"><i class="bi bi-telephone text-warning me-1"></i><span th:text="#{pie.telefono}">Teléfono</span></p>
+                <p class="mb-1"><i class="bi bi-envelope text-warning me-1"></i><span th:text="#{pie.correo}">Correo</span></p>
+                <p class="mb-0"><i class="bi bi-clock text-warning me-1"></i><span th:text="#{pie.horario}">Horario</span></p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

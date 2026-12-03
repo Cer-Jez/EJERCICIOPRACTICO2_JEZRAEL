@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Mis reservas')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+<main class="container my-4">
+    <h1 class="h2 mb-3"><i class="bi bi-ticket-perforated text-warning me-2"></i>Mis reservas</h1>
+    <div class="panel-cine p-4 text-center text-muted" th:if="${#lists.isEmpty(reservas)}">
+        Aún no tiene reservas. <a th:href="@{/cartelera}">Vea la cartelera</a>.
+    </div>
+    <div class="table-responsive" th:unless="${#lists.isEmpty(reservas)}">
+        <table class="table table-cine table-striped table-hover align-middle tabla-responsive-cine">
+            <thead><tr><th>Película</th><th>Función</th><th>Sala</th><th class="text-end">Entradas</th><th class="text-end">Total</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${reservas}">
+                <td th:text="${r.funcion.pelicula.titulo}">Título</td>
+                <td th:text="${#temporals.format(r.funcion.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</td>
+                <td th:text="${r.funcion.sala}">Sala</td>
+                <td class="text-end" th:text="${r.cantidad}">2</td>
+                <td class="text-end">₡<span th:text="${#numbers.formatDecimal(r.total, 1, 'POINT', 0, 'COMMA')}">7.000</span></td>
+                <td><span class="badge" th:classappend="${r.estado == 'CONFIRMADA'} ? 'badge-estado-ok' : 'badge-estado-no'" th:text="${r.estado}">CONFIRMADA</span></td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-warning" th:href="@{/reservas/{id}(id=${r.id})}">Ver</a>
+                    <form th:if="${r.cancelable}" th:action="@{/reservas/{id}/cancelar(id=${r.id})}" method="post" class="d-inline"
+                          onsubmit="return confirm('¿Cancelar esta reserva?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

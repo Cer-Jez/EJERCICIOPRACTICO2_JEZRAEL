@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Usuarios')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h2 mb-0">Usuarios</h1>
+        <a class="btn btn-ambar" th:href="@{/admin/usuarios/nuevo}"><i class="bi bi-plus-lg me-1"></i>Nuevo usuario</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-cine table-striped table-hover align-middle tabla-responsive-cine">
+            <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.nombre}">Nombre</td>
+                <td th:text="${u.email}">correo</td>
+                <td th:text="${u.rol.nombre}">ROL</td>
+                <td><span class="badge" th:classappend="${u.activo} ? 'badge-estado-ok' : 'badge-estado-no'" th:text="${u.activo} ? 'Activo' : 'Desactivado'">Activo</span></td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/usuarios/{id}(id=${u.id})}">Ver</a>
+                    <a class="btn btn-sm btn-outline-warning" th:href="@{/admin/usuarios/{id}/editar(id=${u.id})}">Editar</a>
+                    <form th:action="@{/admin/usuarios/{id}/estado(id=${u.id})}" method="post" class="d-inline">
+                        <input type="hidden" name="activo" th:value="${!u.activo}">
+                        <button type="submit" class="btn btn-sm" th:classappend="${u.activo} ? 'btn-outline-danger' : 'btn-outline-success'" th:text="${u.activo} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

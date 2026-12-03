@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Funciones')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h2 mb-0">Funciones</h1>
+        <a class="btn btn-ambar" th:href="@{/admin/funciones/nueva}"><i class="bi bi-plus-lg me-1"></i>Nueva función</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-cine table-striped table-hover align-middle tabla-responsive-cine">
+            <thead><tr><th>Película</th><th>Sala</th><th>Fecha y hora</th><th class="text-end">Precio</th><th class="text-end">Ocupación</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="i : ${funciones}">
+                <td th:text="${i.funcion.pelicula.titulo}">Título</td>
+                <td th:text="${i.funcion.sala}">Sala</td>
+                <td th:text="${#temporals.format(i.funcion.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</td>
+                <td class="text-end">₡<span th:text="${#numbers.formatDecimal(i.funcion.precio, 1, 'POINT', 0, 'COMMA')}">3.500</span></td>
+                <td class="text-end" th:text="${i.reservadas} + ' / ' + ${i.funcion.capacidad}">2 / 40</td>
+                <td><span class="badge" th:classappend="${i.funcion.activa} ? 'badge-estado-ok' : 'badge-estado-no'" th:text="${i.funcion.activa} ? 'Activa' : 'Inactiva'">Activa</span></td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/funciones/{id}(id=${i.funcion.id})}">Ver</a>
+                    <a class="btn btn-sm btn-outline-warning" th:href="@{/admin/funciones/{id}/editar(id=${i.funcion.id})}">Editar</a>
+                    <form th:action="@{/admin/funciones/{id}/estado(id=${i.funcion.id})}" method="post" class="d-inline">
+                        <input type="hidden" name="activa" th:value="${!i.funcion.activa}">
+                        <button type="submit" class="btn btn-sm" th:classappend="${i.funcion.activa} ? 'btn-outline-danger' : 'btn-outline-success'" th:text="${i.funcion.activa} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

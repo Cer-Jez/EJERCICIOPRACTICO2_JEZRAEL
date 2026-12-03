@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Error')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<main class="container my-5 text-center">
+    <h1 class="display-4 text-warning" th:text="${status}">500</h1>
+    <p class="lead" th:switch="${status}">
+        <span th:case="403">No tiene permiso para ver esta página.</span>
+        <span th:case="404">No encontramos lo que busca.</span>
+        <span th:case="*">Ocurrió un problema inesperado.</span>
+    </p>
+    <a class="btn btn-ambar" th:href="@{/}">Volver al inicio</a>
+</main>
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

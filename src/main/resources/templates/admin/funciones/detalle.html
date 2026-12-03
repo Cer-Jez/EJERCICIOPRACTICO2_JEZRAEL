@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Detalle de función')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+<main class="container my-4">
+    <h1 class="h2 mb-3" th:text="${item.funcion.pelicula.titulo}">Título</h1>
+    <div class="panel-cine p-4 mb-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Sala</dt><dd class="col-sm-9" th:text="${item.funcion.sala}">Sala</dd>
+            <dt class="col-sm-3">Fecha y hora</dt><dd class="col-sm-9" th:text="${#temporals.format(item.funcion.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</dd>
+            <dt class="col-sm-3">Precio</dt><dd class="col-sm-9">₡<span th:text="${#numbers.formatDecimal(item.funcion.precio, 1, 'POINT', 0, 'COMMA')}">3.500</span></dd>
+            <dt class="col-sm-3">Capacidad</dt><dd class="col-sm-9" th:text="${item.funcion.capacidad}">40</dd>
+            <dt class="col-sm-3">Confirmadas</dt><dd class="col-sm-9" th:text="${item.reservadas}">2</dd>
+            <dt class="col-sm-3">Disponibles</dt><dd class="col-sm-9" th:text="${item.disponibles}">38</dd>
+            <dt class="col-sm-3">Estado</dt><dd class="col-sm-9 mb-0"><span class="badge" th:classappend="${item.funcion.activa} ? 'badge-estado-ok' : 'badge-estado-no'" th:text="${item.funcion.activa} ? 'Activa' : 'Inactiva'">Activa</span></dd>
+        </dl>
+    </div>
+    <h2 class="h5">Historial de reservas</h2>
+    <div class="table-responsive">
+        <table class="table table-cine table-striped align-middle tabla-responsive-cine">
+            <thead><tr><th>Cliente</th><th class="text-end">Entradas</th><th>Estado</th><th>Creada</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${reservas}">
+                <td th:text="${r.usuario.email}">correo</td>
+                <td class="text-end" th:text="${r.cantidad}">2</td>
+                <td><span class="badge" th:classappend="${r.estado == 'CONFIRMADA'} ? 'badge-estado-ok' : 'badge-estado-no'" th:text="${r.estado}">CONFIRMADA</span></td>
+                <td th:text="${#temporals.format(r.fechaCreacion, 'dd/MM/yyyy HH:mm')}">fecha</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(reservas)}"><td colspan="4" class="text-center text-muted">Sin reservas.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-3 d-flex gap-2">
+        <a class="btn btn-outline-secondary" th:href="@{/admin/funciones}">Volver</a>
+        <a class="btn btn-ambar" th:href="@{/admin/funciones/{id}/editar(id=${item.funcion.id})}">Editar</a>
+    </div>
+</main>
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,13 @@
+target/
+.mvn/wrapper/maven-wrapper.jar
+nbproject/private/
+nbactions.xml
+.idea/
+*.iml
+.vscode/
+*.log
+.env
+*.env
+application-local.properties
+application-local.yml
+database/cine_prueba.sql

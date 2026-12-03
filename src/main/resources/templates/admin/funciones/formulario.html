@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Formulario de función')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+<main class="container my-4">
+    <h1 class="h2 mb-3" th:text="${form.id == null} ? 'Nueva función' : 'Editar función'">Función</h1>
+    <form th:action="@{/admin/funciones/guardar}" th:object="${form}" method="post" class="panel-cine p-4" style="max-width: 640px" novalidate>
+        <input type="hidden" th:field="*{id}">
+        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}"><div th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div></div>
+        <div class="mb-3">
+            <label for="peliculaId" class="form-label">Película</label>
+            <select id="peliculaId" class="form-select" th:field="*{peliculaId}" th:errorclass="is-invalid">
+                <option value="">Seleccione...</option>
+                <option th:each="p : ${peliculas}" th:value="${p.id}" th:text="${p.titulo} + (${p.activa} ? '' : ' (inactiva)')"></option>
+            </select>
+            <div class="error-campo" th:if="${#fields.hasErrors('peliculaId')}" th:errors="*{peliculaId}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="sala" class="form-label">Sala</label>
+                <input type="text" id="sala" class="form-control" th:field="*{sala}" th:errorclass="is-invalid" maxlength="50">
+                <div class="error-campo" th:if="${#fields.hasErrors('sala')}" th:errors="*{sala}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="fechaHora" class="form-label">Fecha y hora</label>
+                <input type="datetime-local" id="fechaHora" class="form-control" th:field="*{fechaHora}" th:errorclass="is-invalid">
+                <div class="error-campo" th:if="${#fields.hasErrors('fechaHora')}" th:errors="*{fechaHora}"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="precio" class="form-label">Precio (₡)</label>
+                <input type="number" id="precio" step="0.01" min="0" class="form-control" th:field="*{precio}" th:errorclass="is-invalid">
+                <div class="error-campo" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="capacidad" class="form-label">Capacidad</label>
+                <input type="number" id="capacidad" min="1" class="form-control" th:field="*{capacidad}" th:errorclass="is-invalid">
+                <div class="error-campo" th:if="${#fields.hasErrors('capacidad')}" th:errors="*{capacidad}"></div>
+            </div>
+        </div>
+        <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="activa" th:field="*{activa}">
+            <label class="form-check-label" for="activa">Función activa</label>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-ambar">Guardar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/admin/funciones}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

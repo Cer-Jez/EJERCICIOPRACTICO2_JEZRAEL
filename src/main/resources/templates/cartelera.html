@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Cartelera')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+
+<main class="container my-4">
+    <h1 class="h2 mb-3"><i class="bi bi-film text-warning me-2"></i>Cartelera</h1>
+
+    <form th:action="@{/cartelera}" method="get" class="panel-cine p-3 mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-6 col-lg-2">
+                <label for="desde" class="form-label">Desde</label>
+                <input type="date" class="form-control" id="desde" name="desde" th:value="${filtro.desde}">
+            </div>
+            <div class="col-6 col-lg-2">
+                <label for="hasta" class="form-label">Hasta</label>
+                <input type="date" class="form-control" id="hasta" name="hasta" th:value="${filtro.hasta}">
+            </div>
+            <div class="col-12 col-lg-3">
+                <label for="genero" class="form-label">Género</label>
+                <select class="form-select" id="genero" name="genero">
+                    <option value="">Todos</option>
+                    <option th:each="g : ${generos}" th:value="${g}" th:text="${g}" th:selected="${g == filtro.genero}"></option>
+                </select>
+            </div>
+            <div class="col-12 col-lg-3">
+                <label for="titulo" class="form-label">Título contiene</label>
+                <input type="text" class="form-control" id="titulo" name="titulo" maxlength="150" th:value="${filtro.titulo}" placeholder="Ej.: bosque">
+            </div>
+            <div class="col-12 col-lg-2 d-flex gap-2">
+                <button type="submit" class="btn btn-ambar flex-fill"><i class="bi bi-search me-1"></i>Filtrar</button>
+                <a class="btn btn-outline-secondary" th:href="@{/cartelera}" title="Limpiar filtros"><i class="bi bi-x-lg"></i></a>
+            </div>
+        </div>
+    </form>
+
+    <div class="alert alert-warning" th:if="${filtroInvalido}">Algún filtro era inválido y se ignoró.</div>
+    <div class="alert alert-warning" th:if="${rangoInvalido}">La fecha final no puede ser anterior a la inicial.</div>
+
+    <div class="panel-cine p-4 text-center text-muted" th:if="${#lists.isEmpty(funciones) and rangoInvalido == null}">
+        No hay funciones disponibles con esos criterios.
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6 col-xl-4" th:each="item : ${funciones}">
+            <article class="card-cine h-100 p-3 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <h2 class="h5 mb-1" th:text="${item.funcion.pelicula.titulo}">Título</h2>
+                    <span class="badge text-bg-warning" th:text="${item.funcion.pelicula.genero}">Género</span>
+                </div>
+                <div class="text-muted small mb-2"><i class="bi bi-hourglass-split me-1"></i><span th:text="${item.funcion.pelicula.duracionMin} + ' min'">100 min</span></div>
+                <p class="sinopsis flex-grow-1" th:text="${item.funcion.pelicula.sinopsis}">Sinopsis</p>
+                <ul class="list-unstyled small mb-3">
+                    <li><i class="bi bi-calendar3 me-1 text-warning"></i><span th:text="${#temporals.format(item.funcion.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</span></li>
+                    <li><i class="bi bi-door-open me-1 text-warning"></i><span th:text="${item.funcion.sala}">Sala</span></li>
+                    <li><i class="bi bi-cash me-1 text-warning"></i>₡<span th:text="${#numbers.formatDecimal(item.funcion.precio, 1, 'POINT', 0, 'COMMA')}">3.500</span> por entrada</li>
+                    <li><i class="bi bi-people me-1 text-warning"></i>
+                        <span th:if="${item.agotada}" class="badge badge-estado-no">Agotada</span>
+                        <span th:unless="${item.agotada}" th:text="${item.disponibles} + ' entradas disponibles'">10</span></li>
+                </ul>
+
+                <form th:if="${esUsuario and !item.agotada}" th:action="@{/reservas}" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="funcionId" th:value="${item.funcion.id}">
+                    <label class="visually-hidden" th:for="'cant-' + ${item.funcion.id}">Cantidad</label>
+                    <input type="number" class="form-control" style="max-width: 6rem" th:id="'cant-' + ${item.funcion.id}"
+                           name="cantidad" min="1" th:max="${item.disponibles}" value="1" required>
+                    <button type="submit" class="btn btn-ambar flex-fill"><i class="bi bi-ticket-perforated me-1"></i>Reservar</button>
+                </form>
+                <a th:if="${!autenticado}" th:href="@{/login}" class="btn btn-outline-warning">Inicie sesión para reservar</a>
+                <div th:if="${esAdmin}" class="text-muted small">Las reservas son solo para cuentas de usuario.</div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

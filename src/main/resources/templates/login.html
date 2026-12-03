@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Iniciar sesión')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+
+<main class="container my-4" style="max-width: 480px">
+    <h1 class="h2 mb-3"><i class="bi bi-box-arrow-in-right text-warning me-2"></i>Iniciar sesión</h1>
+    <div class="alert alert-danger" th:if="${param.error}">Correo o contraseña incorrectos, o la cuenta está desactivada.</div>
+    <div class="alert alert-info" th:if="${param.logout}">Sesión cerrada correctamente.</div>
+    <form th:action="@{/login}" method="post" class="panel-cine p-4">
+        <div class="mb-3">
+            <label for="email" class="form-label">Correo</label>
+            <input type="email" id="email" name="email" class="form-control" required autofocus autocomplete="username">
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-ambar w-100">Ingresar</button>
+        <p class="mt-3 mb-0 small">¿No tiene cuenta? <a th:href="@{/registro}">Regístrese</a></p>
+    </form>
+</main>
+
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

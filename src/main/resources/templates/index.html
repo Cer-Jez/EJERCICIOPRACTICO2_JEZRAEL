@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Inicio')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+
+<main class="container my-4">
+    <section class="hero p-4 p-md-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+                <h1 class="display-6 fw-bold">Bienvenido a <span class="text-warning">Cine Luciérnaga</span></h1>
+                <p class="lead">Consulte la cartelera, elija su función y reserve sus entradas en línea.</p>
+                <a class="btn btn-ambar btn-lg me-2" th:href="@{/cartelera}"><i class="bi bi-ticket-perforated me-1"></i>Ver cartelera</a>
+                <a class="btn btn-outline-warning btn-lg" th:href="@{/contacto}">Contáctenos</a>
+            </div>
+            <div class="col-lg-7">
+                <iframe class="trailer" th:src="${urlTrailer}" title="Tráiler destacado"
+                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="row g-3 mt-4">
+        <div class="col-md-4"><div class="card-cine p-3 h-100"><h2 class="h5"><i class="bi bi-calendar-event text-warning me-1"></i>Funciones diarias</h2><p class="mb-0 text-muted">Consulte horarios, salas y precios actualizados.</p></div></div>
+        <div class="col-md-4"><div class="card-cine p-3 h-100"><h2 class="h5"><i class="bi bi-person-check text-warning me-1"></i>Reserve en línea</h2><p class="mb-0 text-muted">Cree su cuenta y asegure su lugar en segundos.</p></div></div>
+        <div class="col-md-4"><div class="card-cine p-3 h-100"><h2 class="h5"><i class="bi bi-x-circle text-warning me-1"></i>Cancele fácil</h2><p class="mb-0 text-muted">Cancele su reserva antes de que empiece la función.</p></div></div>
+    </section>
+</main>
+
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Administración')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+<main class="container my-4">
+    <h1 class="h2 mb-3"><i class="bi bi-speedometer2 text-warning me-2"></i>Panel de administración</h1>
+    <div class="row g-3">
+        <div class="col-md-4"><a class="text-decoration-none" th:href="@{/admin/peliculas}"><div class="card-cine p-4 text-center"><div class="display-5 text-warning" th:text="${totalPeliculas}">0</div><div>Películas</div></div></a></div>
+        <div class="col-md-4"><a class="text-decoration-none" th:href="@{/admin/funciones}"><div class="card-cine p-4 text-center"><div class="display-5 text-warning" th:text="${totalFunciones}">0</div><div>Funciones</div></div></a></div>
+        <div class="col-md-4"><a class="text-decoration-none" th:href="@{/admin/usuarios}"><div class="card-cine p-4 text-center"><div class="display-5 text-warning" th:text="${totalUsuarios}">0</div><div>Usuarios</div></div></a></div>
+    </div>
+</main>
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

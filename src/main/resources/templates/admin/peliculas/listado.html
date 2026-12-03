@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Películas')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h2 mb-0">Películas</h1>
+        <a class="btn btn-ambar" th:href="@{/admin/peliculas/nueva}"><i class="bi bi-plus-lg me-1"></i>Nueva película</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-cine table-striped table-hover align-middle tabla-responsive-cine">
+            <thead><tr><th>Título</th><th>Género</th><th class="text-end">Duración</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${peliculas}">
+                <td th:text="${p.titulo}">Título</td>
+                <td th:text="${p.genero}">Género</td>
+                <td class="text-end" th:text="${p.duracionMin} + ' min'">100 min</td>
+                <td><span class="badge" th:classappend="${p.activa} ? 'badge-estado-ok' : 'badge-estado-no'" th:text="${p.activa} ? 'Activa' : 'Inactiva'">Activa</span></td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/peliculas/{id}(id=${p.id})}">Ver</a>
+                    <a class="btn btn-sm btn-outline-warning" th:href="@{/admin/peliculas/{id}/editar(id=${p.id})}">Editar</a>
+                    <form th:action="@{/admin/peliculas/{id}/estado(id=${p.id})}" method="post" class="d-inline">
+                        <input type="hidden" name="activa" th:value="${!p.activa}">
+                        <button type="submit" class="btn btn-sm" th:classappend="${p.activa} ? 'btn-outline-danger' : 'btn-outline-success'" th:text="${p.activa} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

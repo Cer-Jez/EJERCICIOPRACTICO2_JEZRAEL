@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/base :: cabecera('Formulario de película')}"></head>
+<body>
+<header th:replace="~{plantilla/base :: encabezado}"></header>
+<nav th:replace="~{plantilla/base :: menu}"></nav>
+<div th:replace="~{plantilla/base :: mensajes}"></div>
+<main class="container my-4">
+    <h1 class="h2 mb-3" th:text="${form.id == null} ? 'Nueva película' : 'Editar película'">Película</h1>
+    <form th:action="@{/admin/peliculas/guardar}" th:object="${form}" method="post" class="panel-cine p-4" style="max-width: 640px" novalidate>
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label for="titulo" class="form-label">Título</label>
+            <input type="text" id="titulo" class="form-control" th:field="*{titulo}" th:errorclass="is-invalid" maxlength="150">
+            <div class="error-campo" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-8 mb-3">
+                <label for="genero" class="form-label">Género</label>
+                <input type="text" id="genero" class="form-control" th:field="*{genero}" th:errorclass="is-invalid" maxlength="80">
+                <div class="error-campo" th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}"></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="duracionMin" class="form-label">Duración (min)</label>
+                <input type="number" id="duracionMin" class="form-control" th:field="*{duracionMin}" th:errorclass="is-invalid" min="1">
+                <div class="error-campo" th:if="${#fields.hasErrors('duracionMin')}" th:errors="*{duracionMin}"></div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="sinopsis" class="form-label">Sinopsis</label>
+            <textarea id="sinopsis" rows="4" class="form-control" th:field="*{sinopsis}" th:errorclass="is-invalid" maxlength="1000"></textarea>
+            <div class="error-campo" th:if="${#fields.hasErrors('sinopsis')}" th:errors="*{sinopsis}"></div>
+        </div>
+        <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="activa" th:field="*{activa}">
+            <label class="form-check-label" for="activa">Película activa</label>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-ambar">Guardar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/admin/peliculas}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{plantilla/base :: pie}"></footer>
+<th:block th:replace="~{plantilla/base :: scripts}"></th:block>
+</body>
+</html>

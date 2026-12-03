@@ -1,0 +1,36 @@
+:root {
+    --cine-fondo: #12121c;
+    --cine-panel: #1c1c2b;
+    --cine-ambar: #f5b82e;
+    --cine-ambar-osc: #d99a0b;
+    --cine-texto: #ececf3;
+    --cine-suave: #a9a9bd;
+}
+body { background: var(--cine-fondo); color: var(--cine-texto); font-family: "Segoe UI", system-ui, sans-serif; }
+a { color: var(--cine-ambar); }
+a:hover { color: #ffd466; }
+.encabezado-cine { background: linear-gradient(90deg, #0b0b13, #251a05); border-bottom: 1px solid #3a2e12; }
+.encabezado-cine .logo { font-size: 1.8rem; color: var(--cine-ambar); }
+.navbar-cine { background: #0b0b13; border-bottom: 2px solid var(--cine-ambar); }
+.navbar-cine .nav-link { color: var(--cine-texto); }
+.navbar-cine .nav-link:hover, .navbar-cine .nav-link.active { color: var(--cine-ambar); }
+.navbar-cine .navbar-toggler { border-color: var(--cine-suave); }
+.navbar-cine .navbar-toggler-icon { filter: invert(1); }
+.card-cine, .panel-cine { background: var(--cine-panel); border: 1px solid #2c2c40; border-radius: .75rem; color: var(--cine-texto); }
+.card-cine .text-muted, .panel-cine .text-muted { color: var(--cine-suave) !important; }
+.btn-ambar { background: var(--cine-ambar); color: #1b1300; border: 0; font-weight: 600; }
+.btn-ambar:hover { background: var(--cine-ambar-osc); color: #1b1300; }
+.form-control, .form-select { background: #12121c; color: var(--cine-texto); border-color: #34344d; }
+.form-control:focus, .form-select:focus { background: #12121c; color: var(--cine-texto); border-color: var(--cine-ambar); box-shadow: 0 0 0 .2rem rgba(245,184,46,.25); }
+.form-label, .form-check-label { color: var(--cine-texto); }
+.table-cine { --bs-table-bg: var(--cine-panel); --bs-table-color: var(--cine-texto); --bs-table-border-color: #2c2c40; --bs-table-striped-bg: #20202f; --bs-table-striped-color: var(--cine-texto); --bs-table-hover-bg: #26263a; --bs-table-hover-color: var(--cine-texto); }
+.hero { background: radial-gradient(circle at 20% 0%, #3a2a06 0%, var(--cine-fondo) 60%); border-radius: 1rem; }
+.trailer { aspect-ratio: 16 / 9; width: 100%; border: 0; border-radius: .75rem; background: #000; }
+.pie-cine { background: #0b0b13; border-top: 2px solid var(--cine-ambar); color: var(--cine-suave); }
+.pie-cine a { color: var(--cine-suave); }
+.badge-estado-ok { background: #1e7d4a; }
+.badge-estado-no { background: #7b2c2c; }
+.sinopsis { color: var(--cine-suave); }
+.error-campo { color: #ff8a8a; font-size: .875rem; }
+.alert { border: 0; }
+@media (max-width: 575.98px) { .tabla-responsive-cine td, .tabla-responsive-cine th { font-size: .85rem; } }
